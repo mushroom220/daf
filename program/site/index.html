@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دف</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231b2fbf'/><circle cx='16' cy='16' r='10' fill='%23ffd43b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1b2fbf;--deep:#13218c;--ink:#0c1660;--line:#4457d6;--yellow:#ffd43b;--white:#f7f8ff;--soft:#c3cbff;--red:#ff6b6b}
+*{box-sizing:border-box;margin:0}
+html{background:var(--blue);color:var(--white);font:16px/1.55 "IBM Plex Sans Arabic","Geeza Pro",sans-serif}
+body{min-height:100vh;display:grid;grid-template-columns:340px minmax(0,1fr)}
+h1,h2,.poster{font-family:Lalezar,"Geeza Pro",sans-serif;font-weight:400;line-height:1.15}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+aside{background:var(--deep);padding:28px 22px;display:flex;flex-direction:column;gap:20px;max-height:100vh;position:sticky;top:0;overflow:auto}
+h1{font-size:64px;color:var(--yellow);line-height:.9}
+.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:18px 16px;cursor:pointer;text-align:center}
+.drop:hover,.over .drop{border-color:var(--yellow)}.drop b{display:block;font-size:18px}.drop span{color:var(--soft);font-size:14px}
+.drop:focus-within{outline:3px solid var(--yellow);outline-offset:3px}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+form{display:flex;gap:8px}form input{flex:1;min-width:0;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}form input::placeholder{color:var(--soft)}
+form button{border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+#msg{color:#ffc9c9;font-size:15px}#msg:empty{display:none}
+ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:2px}
+li button.song{width:100%;text-align:start;padding:10px 12px;border-radius:10px;display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline}
+li button.song:hover{background:var(--ink)}li button[aria-current=true]{background:var(--yellow)!important;color:var(--ink)}
+.t{font-weight:600;overflow-wrap:anywhere}.n{font-size:14px;font-variant-numeric:tabular-nums;opacity:.8}
+.job{padding:10px 12px;display:grid;gap:2px}.job p{font-size:14px;color:var(--soft)}.job.fail p{color:#ffc9c9}.job button{justify-self:start;font-size:14px;text-decoration:underline;padding:4px 0}
+.work .t::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--yellow);margin-inline-start:8px;animation:hit .7s ease-out infinite}
+@keyframes hit{0%{transform:scale(1.5)}60%,100%{transform:scale(.8)}}
+main{padding:26px 5vw 32px;display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+#name{font-size:clamp(34px,5vw,60px);text-align:center;overflow-wrap:anywhere}#facts{color:var(--soft);text-align:center;margin-top:-14px}
+#ring{width:min(400px,78vw,42vh);aspect-ratio:1;display:block}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
+#play{width:68px;height:68px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;flex:none}#play svg{width:28px;height:28px}
+#clock{direction:ltr;font-variant-numeric:tabular-nums;min-width:104px;text-align:center}
+.ab{display:flex;border:2px solid var(--white);border-radius:999px;overflow:hidden}.ab button{padding:8px 20px;font-weight:600}.ab button[aria-pressed=true]{background:var(--white);color:var(--ink)}
+#score{width:100%;height:110px;display:block;cursor:pointer;touch-action:none}.score{width:100%;max-width:980px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:6px}.legend i{display:inline-block;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.mix{display:flex;gap:18px 34px;flex-wrap:wrap;justify-content:center;align-items:end}.mix label{display:grid;gap:6px;font-size:15px}input[type=range]{width:210px;accent-color:var(--yellow);direction:ltr}
+#save{background:var(--white);color:var(--ink);font-weight:600;border-radius:12px;padding:12px 24px}
+[hidden],.online .drop,.online #link{display:none!important}
+#empty{margin:auto;text-align:center;max-width:460px;display:grid;gap:10px}#empty .poster{font-size:44px}#empty p{color:var(--soft)}
+@media(max-width:860px){body{display:flex;flex-direction:column}aside{display:contents}aside>*{margin-inline:20px}h1{margin-top:20px}main{order:1;padding:14px 20px}aside h1,.drop,form,#msg{order:0}aside ul{order:2;margin-bottom:40px;background:var(--deep);border-radius:14px;padding:8px}form,.drop{margin-top:14px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<aside><h1>دف</h1>
+<label class="drop"><input type="file" id="file" multiple accept="audio/*,video/*,.m4a,.mp3,.wav,.flac,.ogg,.opus"><b>ارفع أغنية</b><span>اسحبها هنا أو دوس واختار، لحد 200 ميجا</span></label>
+<form id="link"><input id="url" type="url" dir="auto" placeholder="أو الصق لينك" aria-label="لينك الأغنية"><button>هات</button></form>
+<div id="msg" role="alert"></div><ul id="list" aria-label="الأغاني"></ul></aside>
+<main><section id="empty"><div class="poster">ارفع أول أغنية</div><p>هنشيل المزيكا، ونحط دف مكان كل ضربة درمز، ويقف مكان ما بتقف.</p></section>
+<div id="stage" hidden style="display:contents"><h2 id="name"></h2><p id="facts"></p>
+<canvas id="ring" role="img" aria-label="المازورة اللي شغالة دلوقتي"></canvas>
+<div class="bar"><button id="play" aria-label="شغّل"><svg viewBox="0 0 24 24" fill="currentColor"><path id="ico"/></svg></button><span id="clock">0:00 / 0:00</span>
+<div class="ab" role="group" aria-label="قارن"><button id="A" aria-pressed="true">الدف</button><button id="B" aria-pressed="false">الأصل</button></div></div>
+<div class="score"><canvas id="score" tabindex="0" role="slider" aria-label="مكانك في الأغنية" aria-valuemin="0"></canvas>
+<div class="legend"><span><i style="width:13px;height:13px;background:var(--yellow)"></i>دم</span><span><i style="width:10px;height:10px;background:var(--white)"></i>تك</span><span><i style="width:6px;height:6px;background:var(--soft)"></i>خفيفة</span><span>الفراغ سكتة</span></div></div>
+<div class="mix"><label>علو الدف<input type="range" id="lv" min="-12" max="8" step="0.5" value="0"></label><label>الضربات الخفيفة<input type="range" id="lt" min="0" max="2" step="0.05" value="1"></label><button id="save">نزّل MP3</button></div></div></main>
+<script>
+const $=i=>document.getElementById(i),C=getComputedStyle(document.documentElement),col=n=>C.getPropertyValue('--'+n).trim(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),dB=x=>10**(x/20);
+let ctx,G,song,buf={},src=[],playing=false,from=0,t0=0,side='A',token=0,songs=[],timer;
+const ONLINE=document.documentElement.classList.contains('online'),part=(id,f)=>ONLINE?`s/${id}/${f.replace('.flac','.m4a')}`:`/api/songs/${id}/${f}`;
+const api=async(u,o)=>{const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'حصلت مشكلة، جرب تاني');return j};
+// library
+async function refresh(){clearTimeout(timer);try{songs=(await api(ONLINE?'songs.json':'/api/songs')).songs}catch{$('msg').textContent=ONLINE?'الأغاني ماتحملتش، اعمل ريفريش':'الموقع مقفول. افتح «دف» تاني من الفولدر';timer=setTimeout(refresh,4000);return}
+ const L=$('list'),keep=document.activeElement?.dataset?.id;L.replaceChildren(...songs.map(s=>{const li=document.createElement('li'),t=Object.assign(document.createElement('span'),{className:'t',textContent:s.title});
+  if(s.state=='done'){const b=Object.assign(document.createElement('button'),{className:'song'});b.dataset.id=s.id;b.setAttribute('aria-current',song?.id==s.id);b.append(t,Object.assign(document.createElement('span'),{className:'n',textContent:mmss(s.length)}));b.onclick=()=>open_(s.id);li.append(b)}
+  else{li.className='job '+s.state;li.append(t,Object.assign(document.createElement('p'),{textContent:s.step}));if(s.state=='fail'){const b=Object.assign(document.createElement('button'),{textContent:'شيلها من القايمة'});b.onclick=()=>api('/api/jobs/'+s.id,{method:'DELETE'}).then(refresh);li.append(b)}}return li}));
+ if(keep)L.querySelector(`[data-id="${keep}"]`)?.focus();
+ if(!song){const d=songs.find(s=>s.state=='done');if(d)open_(d.id)}
+ if(songs.some(s=>s.state=='wait'||s.state=='work'))timer=setTimeout(refresh,1200)}
+async function send(files){$('msg').textContent='';for(const f of files){try{const r=await api('/api/songs?name='+encodeURIComponent(f.name),{method:'POST',body:f,headers:{'Content-Type':'application/octet-stream'}});if(r.have){$('msg').textContent='الأغنية دي موجودة قبل كده، فتحتهالك';open_(r.id)}}catch(e){$('msg').textContent=f.name+': '+e.message}refresh()}}
+$('file').onchange=e=>{send([...e.target.files]);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();if(!ONLINE)document.body.classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('over');if(!ONLINE)send([...e.dataTransfer.files])});
+$('link').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';if(!$('url').value)return;try{await api('/api/songs',{method:'POST',body:JSON.stringify({url:$('url').value}),headers:{'Content-Type':'application/json'}});$('url').value='';refresh()}catch(x){$('msg').textContent=x.message}};
+// player
+async function open_(id){const me=++token;stop();from=0;buf={};side='A';ab();song=await api(part(id,'meta.json'));if(me!=token)return;
+ $('empty').hidden=true;$('stage').hidden=false;$('name').textContent=song.title;const n=k=>song.hits.filter(h=>h[1]==k).length;$('facts').textContent=`${song.bpm} BPM، دم ${n(0)}، تك ${n(1)}`+(song.breaks?`، سكتات ${song.breaks} مازورة`:'');
+ document.querySelectorAll('.song').forEach(b=>b.setAttribute('aria-current',b.dataset.id==id));$('score').setAttribute('aria-valuemax',Math.round(song.length));size();draw(true)}
+const load=async n=>{const id=song.id;if(!buf[n]){const b=await(await fetch(part(id,n+'.flac'))).arrayBuffer();buf[n]=ctx.decodeAudioData(b)}return buf[n]};
+const limiter=c=>new DynamicsCompressorNode(c,{threshold:-5,knee:4,ratio:14,attack:.002,release:.09});
+function graph(){if(ctx)return;if(navigator.audioSession)navigator.audioSession.type='playback';ctx=new AudioContext({sampleRate:44100});const lim=limiter(ctx);lim.connect(ctx.destination);G={};for(const n of['voice','daf','light','original']){G[n]=ctx.createGain();G[n].connect(lim)}}
+function levels(){if(!G||!song)return;const on=side=='A',g=song.gain,d=dB(+$('lv').value),v={voice:on*g,daf:on*g*d,light:on*g*d*$('lt').value,original:!on*song.ogain};for(const n in v)G[n].gain.setTargetAtTime(v[n],ctx.currentTime,.012)}
+const pos=()=>playing?Math.min(from+Math.max(0,ctx.currentTime-t0),song.length):from;
+async function play(){if(!song)return;graph();ctx.resume();const me=++token,names=['voice','daf','light',...(side=='B'||buf.original?['original']:[])];$('play').disabled=true;
+ try{const b=await Promise.all(names.map(load));if(me!=token)return;levels();if(from>=song.length-.1)from=0;t0=ctx.currentTime+.06;src=b.map((x,i)=>{const s=new AudioBufferSourceNode(ctx,{buffer:x});s.connect(G[names[i]]);s.start(t0,from);return s});playing=true;ico()}
+ catch{$('msg').textContent='الصوت مااتحملش، جرب تاني'}finally{$('play').disabled=false}}
+function stop(){if(playing)from=pos();src.forEach(s=>{try{s.stop()}catch{}});src=[];playing=false;ico()}
+function ico(){$('ico').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('play').setAttribute('aria-label',playing?'وقّف':'شغّل')}
+const toggle=()=>playing?(token++,stop()):play();$('play').onclick=toggle;
+function seek(t){const was=playing;token++;stop();from=Math.max(0,Math.min(t,song.length));was?play():draw(true)}
+function ab(){$('A').setAttribute('aria-pressed',side=='A');$('B').setAttribute('aria-pressed',side=='B')}
+async function pick(s){side=s;ab();if(s=='B'&&playing&&!buf.original){const id=song.id,b=await load('original');if(!playing||song.id!=id)return;const at=ctx.currentTime+.05,n=new AudioBufferSourceNode(ctx,{buffer:b});n.connect(G.original);n.start(at,from+at-t0);src.push(n)}levels()}
+$('A').onclick=()=>pick('A');$('B').onclick=()=>pick('B');$('lv').oninput=$('lt').oninput=levels;
+addEventListener('keydown',e=>{if(!song||/INPUT|BUTTON/.test(e.target.tagName))return;if(e.code=='Space'){e.preventDefault();toggle()}if(e.key=='ArrowRight'){e.preventDefault();seek(pos()+5)}if(e.key=='ArrowLeft'){e.preventDefault();seek(pos()-5)}});
+let drag=false;const sx=e=>{const r=$('score').getBoundingClientRect();seek((e.clientX-r.left)/r.width*song.length)};$('score').onpointerdown=e=>sx(e);
+// online there is no engine behind the page: mix and encode here, with the levels on screen
+async function mp3(){graph();const g=song.gain,d=dB(+$('lv').value),lt=+$('lt').value,[v,m,k]=await Promise.all(['voice','daf','light'].map(load)),o=new OfflineAudioContext(2,v.length,44100),lim=limiter(o);lim.connect(o.destination);
+ for(const[b,x]of[[v,g],[m,g*d],[k,g*d*lt]]){const s=new AudioBufferSourceNode(o,{buffer:b}),n=new GainNode(o,{gain:x});s.connect(n).connect(lim);s.start()}
+ const r=await o.startRendering(),L=r.getChannelData(0),R=r.getChannelData(1);let pk=0;for(let i=0;i<L.length;i++)pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));
+ const lame=await(await fetch('lame.js')).text(),w=new Worker(URL.createObjectURL(new Blob([lame,`;onmessage=({data:[L,R,g]})=>{const q=x=>{const y=new Int16Array(x.length);for(let i=0;i<x.length;i++)y[i]=Math.max(-32768,Math.min(32767,x[i]*g*32767));return y},l=q(L),r=q(R),e=new lamejs.Mp3Encoder(2,44100,192),o=[];for(let i=0;i<l.length;i+=1152)o.push(new Uint8Array(e.encodeBuffer(l.subarray(i,i+1152),r.subarray(i,i+1152))));o.push(new Uint8Array(e.flush()));postMessage(new Blob(o,{type:'audio/mpeg'}))}`],{type:'text/javascript'})));
+ return new Promise((ok,no)=>{w.onmessage=e=>{ok(e.data);w.terminate()};w.onerror=no;w.postMessage([L,R,Math.min(1,.88/pk)])})}
+$('save').onclick=async()=>{const b=$('save');b.disabled=true;b.textContent='بجهّزها…';try{const name=song.title;let blob;if(ONLINE)blob=await mp3();else{const r=await fetch(`/api/songs/${song.id}/mix.mp3?daf=${$('lv').value}&light=${$('lt').value}`);if(!r.ok)throw 0;blob=await r.blob()}const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:name+' - دف.mp3'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}catch{$('msg').textContent='الملف ماجهزش، جرب تاني'}b.disabled=false;b.textContent='نزّل MP3'};
+// drawing
+const R=$('ring').getContext('2d'),S=$('score').getContext('2d');let base;
+function size(){for(const c of[$('ring'),$('score')]){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d}
+ if(!song)return;base=document.createElement('canvas');base.width=$('score').width;base.height=$('score').height;const x=base.getContext('2d'),w=base.width,h=base.height,d=devicePixelRatio||1;x.fillStyle=col('deep');x.beginPath();x.roundRect(0,0,w,h,12*d);x.fill();
+ for(const[t,k,v]of song.hits){const p=t/song.length*w,a=Math.min(1,v/(k==1?.6:1));x.globalAlpha=k==2?.7:.45+.55*a;x.fillStyle=col(['yellow','white','soft'][k]);const z=h*[.4,.28,.05][k]*(k==2?1:.45+.55*a),y=[h*.93-z,h*.36-z+h*.02,h*.45][k];x.fillRect(p,y,Math.max(1.3*d,w/song.length*.07),z)}}
+addEventListener('resize',()=>{size();draw(true)});document.fonts?.ready.then(()=>draw(true));
+function draw(){if(!song||!base)return;const now=pos()-(playing?(ctx.outputLatency||0):0),d=devicePixelRatio||1;let w=$('score').width,h=$('score').height;S.clearRect(0,0,w,h);S.drawImage(base,0,0);const px=now/song.length*w;S.fillStyle=col('red');S.fillRect(px-1.5*d,0,3*d,h);
+ $('clock').textContent=mmss(Math.max(0,now))+' / '+mmss(song.length);$('score').setAttribute('aria-valuenow',Math.round(now));$('score').setAttribute('aria-valuetext',mmss(Math.max(0,now)));
+ w=$('ring').width;const c=w/2,B=song.bars;let b=B.findLastIndex(t=>t<=now+.03);const s=b<0?0:B[b],e=B[b+1]??(b>0?s+(s-B[b-1]):s+2);R.clearRect(0,0,w,w);
+ const last=song.hits.findLast(q=>q[0]<=now&&q[1]<2&&q[0]>now-.32),age=last&&playing?now-last[0]:9,k=last?.[1],push=calm?0:Math.max(0,1-age/.16)*(k==0?1:.45);
+ R.fillStyle=col('deep');R.beginPath();R.arc(c,c,w*.495,0,7);R.fill();
+ for(let i=0;i<16;i++){const a=i/16*2*Math.PI-Math.PI/2;R.strokeStyle=col('line');R.lineWidth=(i%4?1.5:4)*d;R.beginPath();R.moveTo(c+Math.cos(a)*w*.47,c+Math.sin(a)*w*.47);R.lineTo(c+Math.cos(a)*w*.49,c+Math.sin(a)*w*.49);R.stroke()}
+ for(const[t,q,v]of song.hits){if(t<s-.03)continue;if(t>=e-.03)break;const a=(t-s)/(e-s)*2*Math.PI-Math.PI/2,near=playing&&now>=t&&now<t+.14&&!calm?1.35:1;R.globalAlpha=t<=now||!playing?1:.55;R.fillStyle=col(['yellow','white','soft'][q]);R.beginPath();R.arc(c+Math.cos(a)*w*.42,c+Math.sin(a)*w*.42,w*[.036,.026,.011][q]*(q==2?1:.7+.3*Math.min(1,v/(q?.6:1)))*near,0,7);R.fill()}R.globalAlpha=1;
+ const a=(now-s)/(e-s)*2*Math.PI-Math.PI/2;R.strokeStyle=col('red');R.lineWidth=4*d;R.lineCap='round';R.beginPath();R.moveTo(c+Math.cos(a)*w*.375,c+Math.sin(a)*w*.375);R.lineTo(c+Math.cos(a)*w*.465,c+Math.sin(a)*w*.465);R.stroke();
+ R.fillStyle=age<.3&&k==1?col('white'):col('yellow');R.beginPath();R.arc(c,c,w*(.335+.018*push),0,7);R.fill();
+ R.fillStyle=col('ink');R.textAlign='center';R.textBaseline='middle';R.direction='rtl';const still=playing&&!song.hits.some(q=>q[1]<2&&Math.abs(q[0]-now)<1.1),word=!playing?'دف':still?'سكتة':age<.3?['دم','تك'][k]:'';R.font=`${w*(still?.17:.26)}px Lalezar,"Geeza Pro",sans-serif`;R.fillText(word,c,c+w*.015);
+ if(playing&&now>=song.length-.05){token++;stop();from=0}}
+(function loop(){if(playing)draw();requestAnimationFrame(loop)})();ico();refresh();if(!ONLINE)setInterval(()=>fetch('/api/ping').then(()=>{if($('msg').dataset.off){$('msg').textContent='';delete $('msg').dataset.off}},()=>{$('msg').textContent='الموقع مقفول. افتح «دف» تاني من الفولدر';$('msg').dataset.off=1}),6e4);
+</script></body></html>

@@ -1,0 +1,5 @@
+Freesound, CC0 1.0 (HQ previews), repitched and shortened:
+dum*: 345636 cabled_mess, Frame drum_oneshot_RAW_13
+tak1-2: 88594 rivv3t, rebana4
+tak3: 797455 noel.liv, bass_rebana_rim
+ka*: 797458 noel.liv, bass_rebana_rim_soft

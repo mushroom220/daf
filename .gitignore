@@ -1,0 +1,14 @@
+# everything stays private unless it is named here: songs, stems and results never go online
+/*
+!/.gitignore
+!/README.md
+!/program/
+/program/*
+!/program/daf.py
+!/program/server.py
+!/program/publish.py
+!/program/requirements.txt
+!/program/site/
+!/program/samples/
+.DS_Store
+.env*
